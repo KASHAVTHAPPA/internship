@@ -1,0 +1,436 @@
+<!--
+  Folder Path: Primeor_WebDev_Internship/Level1/Task2_JavaScript/index.html
+  Task: Level 1 - Task 2 (JavaScript)
+  Description: Interactive page implementing three core JavaScript functionalities:
+               1. Random Background Color Changer
+               2. Time-based Dynamic Greeting Alert and UI display
+               3. Simple Calculator with form validation and real-time result
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Primeor Solutions | Level 1 Task 2 (JavaScript)</title>
+  <!-- Google Fonts for modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* DESIGN SYSTEM & VARIABLES */
+    :root {
+      --primary-navy: #1e3a5f;
+      --accent-teal: #00b4d8;
+      --accent-teal-dark: #0077b6;
+      --bg-light: #f8fafc;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --white: #ffffff;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --shadow: 0 10px 30px -10px rgba(30, 58, 95, 0.15);
+    }
+
+    /* GLOBAL RESET & STYLES */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      transition: background-color 0.5s ease; /* Smooth transition for background color change */
+    }
+
+    header {
+      background-color: var(--primary-navy);
+      color: var(--white);
+      padding: 1.5rem 2rem;
+      text-align: center;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    header h1 {
+      font-weight: 800;
+      font-size: 2rem;
+    }
+
+    header h1 span {
+      color: var(--accent-teal);
+    }
+
+    /* CONTAINER GRID */
+    .container {
+      max-width: 1200px;
+      margin: 3rem auto;
+      padding: 0 1.5rem;
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+      gap: 2.5rem;
+      flex-grow: 1;
+    }
+
+    /* WIDGET CARD STYLES */
+    .widget-card {
+      background-color: var(--white);
+      padding: 2.5rem;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(30, 58, 95, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+      transition: var(--transition);
+    }
+
+    .widget-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px -5px rgba(30, 58, 95, 0.2);
+    }
+
+    .widget-title {
+      font-size: 1.5rem;
+      color: var(--primary-navy);
+      font-weight: 800;
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+
+    .widget-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 40px;
+      height: 4px;
+      background-color: var(--accent-teal);
+      border-radius: 2px;
+    }
+
+    .widget-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* BUTTONS */
+    .btn {
+      background-color: var(--primary-navy);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 0.8rem 1.5rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+      text-align: center;
+    }
+
+    .btn:hover {
+      background-color: var(--accent-teal-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 180, 216, 0.3);
+    }
+
+    .btn-teal {
+      background-color: var(--accent-teal);
+    }
+
+    .btn-teal:hover {
+      background-color: var(--accent-teal-dark);
+    }
+
+    /* GREETING WIDGET SPECIFICS */
+    .greeting-display {
+      background-color: #f1f5f9;
+      border-radius: 8px;
+      padding: 1.5rem;
+      text-align: center;
+      font-size: 1.3rem;
+      font-weight: 600;
+      color: var(--primary-navy);
+      border-left: 5px solid var(--accent-teal);
+    }
+
+    .greeting-time {
+      font-size: 0.9rem;
+      color: var(--text-muted);
+      margin-top: 0.5rem;
+      font-weight: 400;
+    }
+
+    /* CALCULATOR WIDGET SPECIFICS */
+    .calc-form {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .form-group {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      color: var(--primary-navy);
+      font-size: 0.9rem;
+    }
+
+    .form-control {
+      padding: 0.8rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-teal);
+    }
+
+    .calc-error {
+      color: #e63946;
+      font-size: 0.85rem;
+      font-weight: 600;
+      display: none;
+    }
+
+    .calc-result {
+      background-color: #e0f2fe;
+      border-radius: 8px;
+      padding: 1rem;
+      text-align: center;
+      font-size: 1.2rem;
+      font-weight: 800;
+      color: var(--primary-navy);
+      min-height: 52px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+    }
+
+    /* BACKGROUND COLOR WIDGET SPECIFICS */
+    .color-info {
+      font-family: monospace;
+      font-size: 1rem;
+      background-color: #f1f5f9;
+      padding: 0.5rem;
+      border-radius: 6px;
+      text-align: center;
+      font-weight: 600;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: var(--primary-navy);
+      color: rgba(255, 255, 255, 0.7);
+      text-align: center;
+      padding: 1.5rem;
+      margin-top: auto;
+      border-top: 4px solid var(--accent-teal);
+    }
+
+    /* RESPONSIVE MEDIA QUERY */
+    @media (max-width: 768px) {
+      .container {
+        grid-template-columns: 1fr;
+        padding: 0 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header Section -->
+  <header>
+    <h1>JavaScript <span>Interactive Widgets</span></h1>
+  </header>
+
+  <!-- Widgets Grid -->
+  <div class="container">
+    
+    <!-- Widget 1: Random Background Color Changer -->
+    <div class="widget-card">
+      <div>
+        <h2 class="widget-title">Color Changer</h2>
+        <p class="widget-desc" style="margin-top: 1rem;">Click the button below to change the document background color to a random hex value. Use the reset button to restore the original styling.</p>
+      </div>
+      <div style="display: flex; flex-direction: column; gap: 0.8rem;">
+        <div class="color-info" id="colorCode">Current Color: #f8fafc</div>
+        <button class="btn btn-teal" onclick="changeBackgroundColor()">Generate Random Color</button>
+        <button class="btn" style="background-color: #64748b;" onclick="resetBackgroundColor()">Reset Background</button>
+      </div>
+    </div>
+
+    <!-- Widget 2: Dynamic Greeting -->
+    <div class="widget-card">
+      <div>
+        <h2 class="widget-title">Dynamic Greeting</h2>
+        <p class="widget-desc" style="margin-top: 1rem;">This widget inspects the current local system hour to provide an appropriate personalized greeting. Clicking the alert button will trigger a browser popup.</p>
+      </div>
+      <div class="greeting-display" id="greetingBox">
+        <div id="greetingText">Welcome!</div>
+        <div class="greeting-time" id="currentTimeText">Loading system time...</div>
+      </div>
+      <button class="btn" onclick="triggerGreetingAlert()">Trigger Greeting Alert</button>
+    </div>
+
+    <!-- Widget 3: Simple Calculator -->
+    <div class="widget-card">
+      <div>
+        <h2 class="widget-title">Simple Calculator</h2>
+        <p class="widget-desc" style="margin-top: 1rem;">Input two numeric values below to compute their mathematical sum. Built-in input validation prevents errors.</p>
+      </div>
+      <div class="calc-form">
+        <div class="form-group">
+          <label for="num1">First Number</label>
+          <input type="number" id="num1" class="form-control" placeholder="e.g. 15" step="any">
+        </div>
+        <div class="form-group">
+          <label for="num2">Second Number</label>
+          <input type="number" id="num2" class="form-control" placeholder="e.g. 27" step="any">
+        </div>
+        <div class="calc-error" id="calcError">Please fill out both numeric fields.</div>
+        <div class="calc-result" id="calcResult">Result: Waiting for input...</div>
+        <button class="btn btn-teal" onclick="calculateAddition()">Calculate Sum</button>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Primeor Solutions. All rights reserved.</p>
+  </footer>
+
+  <!-- JAVASCRIPT LOGIC -->
+  <script>
+    // ----------------------------------------------------
+    // 1. RANDOM BACKGROUND COLOR CHANGER
+    // ----------------------------------------------------
+    function changeBackgroundColor() {
+      // Generate a random 6-character hex code
+      const letters = '0123456789ABCDEF';
+      let hexColor = '#';
+      for (let i = 0; i < 6; i++) {
+        hexColor += letters[Math.floor(Math.random() * 16)];
+      }
+      
+      // Apply the color to the body background
+      document.body.style.backgroundColor = hexColor;
+      
+      // Update color text in the widget
+      document.getElementById('colorCode').textContent = `Current Color: ${hexColor}`;
+    }
+
+    function resetBackgroundColor() {
+      // Revert body background back to the CSS default variable
+      document.body.style.backgroundColor = '';
+      document.getElementById('colorCode').textContent = 'Current Color: #f8fafc';
+    }
+
+    // ----------------------------------------------------
+    // 2. DYNAMIC GREETING SYSTEM
+    // ----------------------------------------------------
+    function getGreeting() {
+      const currentHour = new Date().getHours();
+      let greeting = "";
+      
+      if (currentHour < 12) {
+        greeting = "Good Morning";
+      } else if (currentHour < 18) {
+        greeting = "Good Afternoon";
+      } else {
+        greeting = "Good Evening";
+      }
+      return greeting;
+    }
+
+    function updateGreetingUI() {
+      const greeting = getGreeting();
+      const timeString = new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' });
+      
+      // Update text in the greeting panel
+      document.getElementById('greetingText').innerHTML = `🌤️ ${greeting}!`;
+      document.getElementById('currentTimeText').textContent = `Current time is: ${timeString}`;
+    }
+
+    function triggerGreetingAlert() {
+      const greeting = getGreeting();
+      alert(`System says: ${greeting}! Hope you have a wonderful day!`);
+    }
+
+    // Run dynamic greeting update when page loads
+    window.addEventListener('DOMContentLoaded', () => {
+      updateGreetingUI();
+      // Auto-alert on load as specified by "Dynamic greeting alert: 'Good Morning/Afternoon/Evening' based on system time"
+      // Deliberately wrap in a minor timeout so the layout loads visually first
+      setTimeout(() => {
+        const greeting = getGreeting();
+        alert(`Greeting from Primeor Solutions: ${greeting}!`);
+      }, 500);
+
+      // Keep time updated
+      setInterval(updateGreetingUI, 60000);
+    });
+
+    // ----------------------------------------------------
+    // 3. SIMPLE CALCULATOR (WITH INPUT VALIDATION)
+    // ----------------------------------------------------
+    function calculateAddition() {
+      const num1Input = document.getElementById('num1').value;
+      const num2Input = document.getElementById('num2').value;
+      const errorDiv = document.getElementById('calcError');
+      const resultDiv = document.getElementById('calcResult');
+
+      // Clear previous error styles
+      errorDiv.style.display = 'none';
+
+      // Validation check: ensuring fields are not empty
+      if (num1Input.trim() === "" || num2Input.trim() === "") {
+        errorDiv.textContent = "Please fill out both numeric fields.";
+        errorDiv.style.display = 'block';
+        resultDiv.textContent = "Result: Error";
+        resultDiv.style.backgroundColor = '#fee2e2'; // Light red background for error indicator
+        resultDiv.style.color = '#ef4444';
+        return;
+      }
+
+      // Convert values to actual floats
+      const val1 = parseFloat(num1Input);
+      const val2 = parseFloat(num2Input);
+
+      // Check if conversion succeeded
+      if (isNaN(val1) || isNaN(val2)) {
+        errorDiv.textContent = "Please enter valid numerical digits.";
+        errorDiv.style.display = 'block';
+        resultDiv.textContent = "Result: Error";
+        resultDiv.style.backgroundColor = '#fee2e2';
+        resultDiv.style.color = '#ef4444';
+        return;
+      }
+
+      // Compute sum
+      const sum = val1 + val2;
+
+      // Display result with style feedback
+      resultDiv.textContent = `Result: ${sum}`;
+      resultDiv.style.backgroundColor = '#e0f2fe'; // Reset to light blue accent
+      resultDiv.style.color = 'var(--primary-navy)';
+    }
+  </script>
+</body>
+</html>

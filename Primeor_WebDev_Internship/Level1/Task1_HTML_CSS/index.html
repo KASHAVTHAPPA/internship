@@ -1,0 +1,392 @@
+<!--
+  Folder Path: Primeor_WebDev_Internship/Level1/Task1_HTML_CSS/index.html
+  Task: Level 1 - Task 1 (HTML/CSS)
+  Description: A clean, modern, and mobile-responsive webpage with a navbar, hero section, content section, and a contact form.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Primeor Solutions | Level 1 Task 1</title>
+  <!-- Google Fonts for modern typography -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;800&display=swap" rel="stylesheet">
+  
+  <style>
+    /* DESIGN SYSTEM & VARIABLES */
+    :root {
+      --primary-navy: #1e3a5f;
+      --accent-teal: #00b4d8;
+      --accent-teal-dark: #0077b6;
+      --bg-light: #f8fafc;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --white: #ffffff;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --shadow: 0 10px 30px -10px rgba(30, 58, 95, 0.15);
+    }
+
+    /* GLOBAL RESET & STYLES */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* RESPONSIVE NAVIGATION BAR */
+    header {
+      background-color: var(--primary-navy);
+      position: sticky;
+      top: 0;
+      z-index: 1000;
+      box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.2rem 2rem;
+    }
+
+    .nav-logo {
+      color: var(--white);
+      font-size: 1.5rem;
+      font-weight: 800;
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .nav-logo span {
+      color: var(--accent-teal);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+    }
+
+    .nav-links a {
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 1rem;
+      position: relative;
+      padding: 0.5rem 0;
+      transition: var(--transition);
+    }
+
+    /* Hover effect: bottom slide line */
+    .nav-links a::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 0;
+      height: 2px;
+      background-color: var(--accent-teal);
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-teal);
+    }
+
+    .nav-links a:hover::after {
+      width: 100%;
+    }
+
+    /* HERO SECTION */
+    .hero {
+      background: linear-gradient(135deg, var(--primary-navy) 0%, #0d1e36 100%);
+      color: var(--white);
+      padding: 6rem 2rem;
+      text-align: center;
+      position: relative;
+    }
+
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: radial-gradient(circle at 10% 20%, rgba(0, 180, 216, 0.15) 0%, transparent 40%);
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 800px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+    }
+
+    .hero h1 {
+      font-size: 3rem;
+      font-weight: 800;
+      line-height: 1.2;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(to right, var(--white), var(--accent-teal));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.2rem;
+      color: rgba(255, 255, 255, 0.8);
+      max-width: 600px;
+    }
+
+    /* MAIN CONTENT SECTION */
+    .main-container {
+      max-width: 1200px;
+      margin: 4rem auto;
+      padding: 0 2rem;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 4rem;
+      align-items: center;
+    }
+
+    .content-image-wrapper {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+    }
+
+    .content-image {
+      width: 100%;
+      height: auto;
+      display: block;
+      transition: var(--transition);
+    }
+
+    .content-image-wrapper:hover .content-image {
+      transform: scale(1.05);
+    }
+
+    .content-text {
+      display: flex;
+      flex-direction: column;
+      gap: 1.5rem;
+    }
+
+    .content-text h2 {
+      font-size: 2.2rem;
+      color: var(--primary-navy);
+      position: relative;
+    }
+
+    .content-text h2::after {
+      content: '';
+      display: block;
+      width: 60px;
+      height: 4px;
+      background-color: var(--accent-teal);
+      margin-top: 0.5rem;
+      border-radius: 2px;
+    }
+
+    .content-text p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+    }
+
+    /* CONTACT FORM SECTION */
+    .form-section {
+      background-color: var(--white);
+      max-width: 600px;
+      margin: 4rem auto;
+      padding: 3rem;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(30, 58, 95, 0.05);
+    }
+
+    .form-section h3 {
+      font-size: 2rem;
+      color: var(--primary-navy);
+      margin-bottom: 0.5rem;
+      text-align: center;
+    }
+
+    .form-section p {
+      color: var(--text-muted);
+      text-align: center;
+      margin-bottom: 2rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      color: var(--primary-navy);
+      font-size: 0.95rem;
+    }
+
+    .form-control {
+      padding: 0.8rem 1rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 1rem;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-teal);
+      box-shadow: 0 0 0 3px rgba(0, 180, 216, 0.15);
+    }
+
+    .btn-submit {
+      background-color: var(--primary-navy);
+      color: var(--white);
+      font-weight: 600;
+      font-size: 1rem;
+      padding: 1rem;
+      border: none;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-submit:hover {
+      background-color: var(--accent-teal-dark);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 12px rgba(0, 180, 216, 0.3);
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: var(--primary-navy);
+      color: rgba(255, 255, 255, 0.7);
+      text-align: center;
+      padding: 2rem;
+      margin-top: 6rem;
+      border-top: 4px solid var(--accent-teal);
+    }
+
+    /* RESPONSIVE DESIGN (MEDIA QUERIES) */
+    @media (max-width: 768px) {
+      .navbar {
+        flex-direction: column;
+        gap: 1rem;
+      }
+      
+      .hero h1 {
+        font-size: 2.2rem;
+      }
+
+      .main-container {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+        margin: 2rem auto;
+      }
+
+      .form-section {
+        margin: 2rem 1.5rem;
+        padding: 2rem 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Bar -->
+  <header>
+    <nav class="navbar" id="home">
+      <a href="#home" class="nav-logo">Primeor<span>Solutions</span></a>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <h1>Accelerate Your <span>Web Development</span> Journey</h1>
+      <p>Master Level 1 HTML & CSS task with modern design semantics, responsive layouts, and elegant structures.</p>
+    </div>
+  </section>
+
+  <!-- About Section / Content Area -->
+  <main class="main-container" id="about">
+    <div class="content-image-wrapper">
+      <!-- High-quality business/tech placeholder image from picsum.photos -->
+      <img class="content-image" src="https://picsum.photos/id/180/800/600" alt="Tech Workspace">
+    </div>
+    
+    <div class="content-text">
+      <h2>Build for the Modern Web</h2>
+      <p>Clean structure, solid typography, and meaningful spacing form the bedrock of a beautiful website. This page is built using semantic HTML5 elements alongside tailored CSS styling rules.</p>
+      <p>By blending a classic navy blue and energetic teal palette, we ensure accessibility and visual satisfaction for every user visit.</p>
+    </div>
+  </main>
+
+  <!-- Contact Form Section -->
+  <section class="form-section" id="contact">
+    <h3>Get In Touch</h3>
+    <p>Submit the form below to start your digital transformation journey.</p>
+    
+    <form onsubmit="event.preventDefault(); alert('Form submitted successfully!');">
+      <div class="form-group">
+        <label for="name">Full Name</label>
+        <input type="text" id="name" class="form-control" placeholder="Enter your full name" required>
+      </div>
+
+      <div class="form-group">
+        <label for="email">Email Address</label>
+        <input type="email" id="email" class="form-control" placeholder="Enter your email address" required>
+      </div>
+
+      <div class="form-group">
+        <label for="message">Message</label>
+        <textarea id="message" class="form-control" rows="4" placeholder="How can we help you?" required></textarea>
+      </div>
+
+      <button type="submit" class="btn-submit">Send Message</button>
+    </form>
+  </section>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Primeor Solutions. All rights reserved.</p>
+  </footer>
+
+</body>
+</html>

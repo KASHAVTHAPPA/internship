@@ -1,0 +1,664 @@
+<!--
+  Folder Path: Primeor_WebDev_Internship/Level3/Task1_Image_Gallery/index.html
+  Task: Level 3 - Task 1 (Image Gallery)
+  Description: Interactive image portal incorporating:
+               1. Auto-sliding slideshow with smooth CSS opacity transitions and navigation dots.
+               2. Grid-based thumbnail gallery with custom hover animations (scale, brightness, overlay text).
+               3. Fullscreen modal dialog displaying the enlarged image, with keyboard and backdrop click dismissal.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Primeor Solutions | Level 3 Task 1 (Image Gallery)</title>
+  
+  <!-- Google Fonts & Icon library -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* DESIGN SYSTEM VARIABLES */
+    :root {
+      --primary-navy: #1e3a5f;
+      --accent-teal: #00b4d8;
+      --accent-teal-dark: #0077b6;
+      --bg-light: #f8fafc;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --white: #ffffff;
+      --transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+      --shadow: 0 12px 30px -10px rgba(30, 58, 95, 0.2);
+    }
+
+    /* GLOBAL RESET */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* HEADER */
+    header {
+      background-color: var(--primary-navy);
+      color: var(--white);
+      text-align: center;
+      padding: 2rem;
+      border-bottom: 4px solid var(--accent-teal);
+    }
+
+    header h1 {
+      font-size: 2.2rem;
+      font-weight: 800;
+    }
+
+    header h1 span {
+      color: var(--accent-teal);
+    }
+
+    .main-container {
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 3rem 1.5rem;
+    }
+
+    .section-title {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--primary-navy);
+      margin-bottom: 1.5rem;
+      position: relative;
+      padding-bottom: 0.5rem;
+    }
+
+    .section-title::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 50px;
+      height: 4px;
+      background-color: var(--accent-teal);
+      border-radius: 2px;
+    }
+
+    /* ----------------------------------------------------
+       1. AUTO-SLIDING SLIDESHOW
+       ---------------------------------------------------- */
+    .slideshow-container {
+      position: relative;
+      max-width: 100%;
+      height: 450px;
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: var(--shadow);
+      margin-bottom: 4rem;
+    }
+
+    .slide {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      opacity: 0;
+      z-index: 1;
+      transition: opacity 1s ease-in-out; /* Smooth CSS transition */
+    }
+
+    .slide.active {
+      opacity: 1;
+      z-index: 2;
+    }
+
+    .slide img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    /* Slide Overlay Content */
+    .slide-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background: linear-gradient(transparent, rgba(30, 58, 95, 0.9));
+      color: var(--white);
+      padding: 3rem 2rem 2rem 2rem;
+      z-index: 3;
+    }
+
+    .slide-caption h3 {
+      font-size: 1.8rem;
+      font-weight: 800;
+      margin-bottom: 0.5rem;
+    }
+
+    .slide-caption p {
+      font-size: 1.1rem;
+      color: rgba(255, 255, 255, 0.8);
+    }
+
+    /* Dot Indicators */
+    .slideshow-dots {
+      position: absolute;
+      bottom: 1.5rem;
+      right: 2rem;
+      z-index: 4;
+      display: flex;
+      gap: 0.5rem;
+    }
+
+    .dot {
+      width: 12px;
+      height: 12px;
+      background-color: rgba(255, 255, 255, 0.5);
+      border-radius: 50%;
+      cursor: pointer;
+      transition: var(--transition);
+    }
+
+    .dot.active {
+      background-color: var(--accent-teal);
+      transform: scale(1.3);
+    }
+
+    /* Navigation Arrows */
+    .slideshow-btn {
+      position: absolute;
+      top: 50%;
+      transform: translateY(-50%);
+      background-color: rgba(30, 58, 95, 0.6);
+      border: none;
+      color: var(--white);
+      padding: 1rem;
+      font-size: 1.5rem;
+      cursor: pointer;
+      z-index: 4;
+      border-radius: 50%;
+      width: 50px;
+      height: 50px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+    }
+
+    .slideshow-btn:hover {
+      background-color: var(--accent-teal);
+      color: var(--primary-navy);
+    }
+
+    .slideshow-prev {
+      left: 1.5rem;
+    }
+
+    .slideshow-next {
+      right: 1.5rem;
+    }
+
+    /* ----------------------------------------------------
+       2. THUMBNAIL GRID GALLERY
+       ---------------------------------------------------- */
+    .gallery-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+      gap: 2rem;
+    }
+
+    .gallery-item {
+      position: relative;
+      border-radius: 16px;
+      overflow: hidden;
+      aspect-ratio: 4 / 3;
+      box-shadow: var(--shadow);
+      cursor: pointer;
+      background-color: #cbd5e1;
+    }
+
+    /* Hover effects core styling */
+    .gallery-item img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+      transition: var(--transition);
+    }
+
+    .gallery-overlay {
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background: rgba(30, 58, 95, 0.85); /* Navy blue overlay */
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      transition: var(--transition);
+      color: var(--white);
+      text-align: center;
+      padding: 1.5rem;
+      z-index: 5;
+    }
+
+    /* Hover States combined: Scale + Brightness + Overlay Slide/Fade */
+    .gallery-item:hover img {
+      transform: scale(1.08);
+      filter: brightness(0.7);
+    }
+
+    .gallery-item:hover .gallery-overlay {
+      opacity: 1;
+    }
+
+    .overlay-title {
+      font-size: 1.3rem;
+      font-weight: 700;
+      transform: translateY(15px);
+      transition: var(--transition);
+    }
+
+    .overlay-subtitle {
+      font-size: 0.9rem;
+      color: var(--accent-teal);
+      margin-top: 0.4rem;
+      transform: translateY(15px);
+      transition: var(--transition);
+      transition-delay: 0.05s;
+    }
+
+    .gallery-item:hover .overlay-title,
+    .gallery-item:hover .overlay-subtitle {
+      transform: translateY(0);
+    }
+
+    /* ----------------------------------------------------
+       3. ENLARGED IMAGE MODAL
+       ---------------------------------------------------- */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(15, 23, 42, 0.95); /* Deep slate/navy dark backdrop */
+      z-index: 2000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.4s ease;
+      padding: 2rem;
+    }
+
+    .modal.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal-content-wrapper {
+      position: relative;
+      max-width: 900px;
+      width: 100%;
+      max-height: 80vh;
+      border-radius: 12px;
+      overflow: hidden;
+      box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.5);
+      transform: scale(0.9);
+      transition: var(--transition);
+    }
+
+    .modal.active .modal-content-wrapper {
+      transform: scale(1);
+    }
+
+    .modal-image {
+      width: 100%;
+      height: auto;
+      max-height: 80vh;
+      object-fit: contain;
+      display: block;
+      background-color: #000;
+    }
+
+    .modal-close-btn {
+      position: absolute;
+      top: 1.5rem;
+      right: 1.5rem;
+      background-color: var(--accent-teal);
+      border: none;
+      color: var(--primary-navy);
+      width: 45px;
+      height: 45px;
+      border-radius: 50%;
+      font-size: 1.8rem;
+      font-weight: 800;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: var(--transition);
+      z-index: 2010;
+      box-shadow: 0 4px 12px rgba(0, 180, 216, 0.3);
+    }
+
+    .modal-close-btn:hover {
+      background-color: var(--white);
+      color: var(--primary-navy);
+      transform: scale(1.1) rotate(90deg);
+    }
+
+    .modal-caption {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      background-color: rgba(30, 58, 95, 0.9);
+      color: var(--white);
+      padding: 1.2rem;
+      text-align: center;
+      font-size: 1.1rem;
+      font-weight: 600;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: var(--primary-navy);
+      color: rgba(255, 255, 255, 0.6);
+      text-align: center;
+      padding: 2rem;
+      margin-top: 5rem;
+      border-top: 4px solid var(--accent-teal);
+    }
+
+    /* RESPONSIVE DESIGN RULES */
+    @media (max-width: 768px) {
+      .slideshow-container {
+        height: 300px;
+      }
+      
+      .slide-caption h3 {
+        font-size: 1.4rem;
+      }
+
+      .slide-caption p {
+        font-size: 0.95rem;
+      }
+
+      .slideshow-btn {
+        width: 40px;
+        height: 40px;
+        font-size: 1.2rem;
+      }
+
+      .gallery-grid {
+        grid-template-columns: repeat(auto-fill, minmax(220px, 1fr));
+        gap: 1.5rem;
+      }
+
+      .modal {
+        padding: 1rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Header -->
+  <header>
+    <h1>Media <span>Interactive Showcase</span></h1>
+  </header>
+
+  <main class="main-container">
+
+    <!-- Section 1: Auto-sliding Slideshow -->
+    <section>
+      <h2 class="section-title">Featured Highlights</h2>
+      <div class="slideshow-container">
+        
+        <!-- Slide 1 -->
+        <div class="slide active">
+          <img src="https://picsum.photos/id/48/1200/500" alt="Cloud Infrastructure">
+          <div class="slide-caption">
+            <h3>Cloud Automation Systems</h3>
+            <p>Deploying resilient backend workflows instantly across regional servers.</p>
+          </div>
+        </div>
+
+        <!-- Slide 2 -->
+        <div class="slide">
+          <img src="https://picsum.photos/id/180/1200/500" alt="Workspace Design">
+          <div class="slide-caption">
+            <h3>Responsive Workspace Layouts</h3>
+            <p>Building high-fidelity interactive user interfaces for modern web portals.</p>
+          </div>
+        </div>
+
+        <!-- Slide 3 -->
+        <div class="slide">
+          <img src="https://picsum.photos/id/3/1200/500" alt="Data Analytics">
+          <div class="slide-caption">
+            <h3>Real-time Analytics Panels</h3>
+            <p>Translating complex multi-dimensional user activities into readable charting metrics.</p>
+          </div>
+        </div>
+
+        <!-- Slide 4 -->
+        <div class="slide">
+          <img src="https://picsum.photos/id/20/1200/500" alt="Collaborative Code">
+          <div class="slide-caption">
+            <h3>Collaborative Engineering Environments</h3>
+            <p>Syncing product sprints and architectural decisions smoothly across remote squads.</p>
+          </div>
+        </div>
+
+        <!-- Manual Controls -->
+        <button class="slideshow-btn slideshow-prev" onclick="changeSlide(-1)">&#10094;</button>
+        <button class="slideshow-btn slideshow-next" onclick="changeSlide(1)">&#10095;</button>
+
+        <!-- Navigation Dots -->
+        <div class="slideshow-dots">
+          <span class="dot active" onclick="setSlide(0)"></span>
+          <span class="dot" onclick="setSlide(1)"></span>
+          <span class="dot" onclick="setSlide(2)"></span>
+          <span class="dot" onclick="setSlide(3)"></span>
+        </div>
+      </div>
+    </section>
+
+    <!-- Section 2: Thumbnail Grid Gallery -->
+    <section>
+      <h2 class="section-title">Interactive Portfolio Gallery</h2>
+      
+      <div class="gallery-grid">
+        
+        <!-- Item 1 -->
+        <div class="gallery-item" onclick="openModal('https://picsum.photos/id/48/1200/900', 'Automated Integration Pipelines')">
+          <img src="https://picsum.photos/id/48/400/300" alt="Pipeline thumbnail">
+          <div class="gallery-overlay">
+            <div class="overlay-title">CI/CD Pipeline</div>
+            <div class="overlay-subtitle">Click to enlarge image</div>
+          </div>
+        </div>
+
+        <!-- Item 2 -->
+        <div class="gallery-item" onclick="openModal('https://picsum.photos/id/180/1200/900', 'Creative UX Planning Studio')">
+          <img src="https://picsum.photos/id/180/400/300" alt="UX thumbnail">
+          <div class="gallery-overlay">
+            <div class="overlay-title">UX Planning</div>
+            <div class="overlay-subtitle">Click to enlarge image</div>
+          </div>
+        </div>
+
+        <!-- Item 3 -->
+        <div class="gallery-item" onclick="openModal('https://picsum.photos/id/3/1200/900', 'Telemetry & Charts Board')">
+          <img src="https://picsum.photos/id/3/400/300" alt="Charts thumbnail">
+          <div class="gallery-overlay">
+            <div class="overlay-title">Telemetry Systems</div>
+            <div class="overlay-subtitle">Click to enlarge image</div>
+          </div>
+        </div>
+
+        <!-- Item 4 -->
+        <div class="gallery-item" onclick="openModal('https://picsum.photos/id/20/1200/900', 'Team Coding Workshops')">
+          <img src="https://picsum.photos/id/20/400/300" alt="Workshop thumbnail">
+          <div class="gallery-overlay">
+            <div class="overlay-title">Engineering Sprints</div>
+            <div class="overlay-subtitle">Click to enlarge image</div>
+          </div>
+        </div>
+
+        <!-- Item 5 -->
+        <div class="gallery-item" onclick="openModal('https://picsum.photos/id/60/1200/900', 'System Logging Terminals')">
+          <img src="https://picsum.photos/id/60/400/300" alt="Terminal thumbnail">
+          <div class="gallery-overlay">
+            <div class="overlay-title">System Logging</div>
+            <div class="overlay-subtitle">Click to enlarge image</div>
+          </div>
+        </div>
+
+        <!-- Item 6 -->
+        <div class="gallery-item" onclick="openModal('https://picsum.photos/id/119/1200/900', 'Responsive Mobile Prototyping')">
+          <img src="https://picsum.photos/id/119/400/300" alt="Mobile design thumbnail">
+          <div class="gallery-overlay">
+            <div class="overlay-title">Mobile Adaptability</div>
+            <div class="overlay-subtitle">Click to enlarge image</div>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Section 3: Enlarged Image Lightbox Modal -->
+  <div class="modal" id="imageModal">
+    <!-- Close button top-right -->
+    <button class="modal-close-btn" onclick="closeModal()">&times;</button>
+    
+    <div class="modal-content-wrapper">
+      <img class="modal-image" id="modalTargetImg" src="" alt="Enlarged view">
+      <div class="modal-caption" id="modalCaptionText">Caption description</div>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Primeor Solutions. Image Showcase Module.</p>
+  </footer>
+
+  <!-- JavaScript logic for Gallery, Slideshow & Modal -->
+  <script>
+    // ----------------------------------------------------
+    // SLIDESHOW SCRIPT
+    // ----------------------------------------------------
+    let currentSlideIndex = 0;
+    const slides = document.querySelectorAll('.slide');
+    const dots = document.querySelectorAll('.dot');
+    let slideshowInterval;
+
+    function startSlideshowTimer() {
+      // Auto-slide every 5 seconds
+      slideshowInterval = setInterval(() => {
+        changeSlide(1);
+      }, 5000);
+    }
+
+    function stopSlideshowTimer() {
+      clearInterval(slideshowInterval);
+    }
+
+    function changeSlide(direction) {
+      // Deactivate current slide
+      slides[currentSlideIndex].classList.remove('active');
+      dots[currentSlideIndex].classList.remove('active');
+
+      // Compute index looping boundary checks
+      currentSlideIndex = (currentSlideIndex + direction + slides.length) % slides.length;
+
+      // Activate target slide
+      slides[currentSlideIndex].classList.add('active');
+      dots[currentSlideIndex].classList.add('active');
+    }
+
+    function setSlide(index) {
+      stopSlideshowTimer(); // Pause automatic interval on user manual selection
+      
+      // Deactivate current
+      slides[currentSlideIndex].classList.remove('active');
+      dots[currentSlideIndex].classList.remove('active');
+
+      // Set index
+      currentSlideIndex = index;
+
+      // Activate selected
+      slides[currentSlideIndex].classList.add('active');
+      dots[currentSlideIndex].classList.add('active');
+
+      startSlideshowTimer(); // Restart automatic looping
+    }
+
+    // Initialize slideshow timer on load
+    window.addEventListener('DOMContentLoaded', () => {
+      startSlideshowTimer();
+    });
+
+    // ----------------------------------------------------
+    // LIGHTBOX MODAL SCRIPT
+    // ----------------------------------------------------
+    const imageModal = document.getElementById('imageModal');
+    const modalTargetImg = document.getElementById('modalTargetImg');
+    const modalCaptionText = document.getElementById('modalCaptionText');
+
+    function openModal(imageSrc, captionText) {
+      modalTargetImg.src = imageSrc;
+      modalCaptionText.textContent = captionText;
+      imageModal.classList.add('active');
+      
+      // Stop body scrolling when modal is active
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeModal() {
+      imageModal.classList.remove('active');
+      
+      // Restore standard scrolling behavior
+      document.body.style.overflow = '';
+      
+      // Empty src target on close to prevent visual flash next time modal opens
+      setTimeout(() => {
+        modalTargetImg.src = '';
+      }, 400);
+    }
+
+    // Dismiss modal when clicking the dark backdrop area itself
+    imageModal.addEventListener('click', (e) => {
+      if (e.target === imageModal) {
+        closeModal();
+      }
+    });
+
+    // Dismiss modal on pressing the Escape keyboard key
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape' && imageModal.classList.contains('active')) {
+        closeModal();
+      }
+    });
+  </script>
+</body>
+</html>

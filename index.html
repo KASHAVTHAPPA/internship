@@ -1,0 +1,422 @@
+<!--
+  Folder Path: index.html (Workspace Root Dashboard)
+  Description: Central navigation hub for all 6 Primeor solutions internship tasks.
+               Provides descriptions, requirement checklists, and click-to-launch portals.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Primeor Solutions | Internship Tasks Hub</title>
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    :root {
+      --primary-navy: #1e3a5f;
+      --navy-dark: #0f1d30;
+      --accent-teal: #00b4d8;
+      --accent-teal-dark: #0077b6;
+      --bg-light: #f8fafc;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --white: #ffffff;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --shadow: 0 10px 30px -10px rgba(30, 58, 95, 0.15);
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+    }
+
+    /* HEADER & HERO */
+    header {
+      background: linear-gradient(135deg, var(--primary-navy) 0%, var(--navy-dark) 100%);
+      color: var(--white);
+      padding: 4rem 2rem;
+      text-align: center;
+      position: relative;
+    }
+
+    header::after {
+      content: '';
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background-color: var(--accent-teal);
+    }
+
+    .hero-container {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .badge {
+      background-color: rgba(0, 180, 216, 0.15);
+      color: var(--accent-teal);
+      border: 1px solid rgba(0, 180, 216, 0.3);
+      padding: 0.4rem 1.2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    header h1 {
+      font-size: 2.8rem;
+      font-weight: 800;
+    }
+
+    header h1 span {
+      color: var(--accent-teal);
+    }
+
+    header p {
+      font-size: 1.15rem;
+      color: rgba(255, 255, 255, 0.8);
+      max-width: 600px;
+    }
+
+    /* MAIN CONTENT */
+    main {
+      max-width: 1200px;
+      margin: 4rem auto;
+      padding: 0 2rem;
+      flex-grow: 1;
+      width: 100%;
+    }
+
+    /* LEVEL BANDS */
+    .level-section {
+      margin-bottom: 5rem;
+    }
+
+    .level-title {
+      font-size: 1.8rem;
+      color: var(--primary-navy);
+      font-weight: 800;
+      margin-bottom: 2rem;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+    }
+
+    .level-title::after {
+      content: '';
+      flex-grow: 1;
+      height: 2px;
+      background-color: #e2e8f0;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(450px, 1fr));
+      gap: 2.5rem;
+    }
+
+    /* TASK CARD */
+    .task-card {
+      background-color: var(--white);
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(30, 58, 95, 0.05);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 1.5rem;
+      transition: var(--transition);
+    }
+
+    .task-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px -5px rgba(30, 58, 95, 0.2);
+    }
+
+    .task-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 1rem;
+    }
+
+    .task-label {
+      font-size: 0.85rem;
+      font-weight: 700;
+      color: var(--accent-teal-dark);
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .task-name {
+      font-size: 1.5rem;
+      font-weight: 800;
+      color: var(--primary-navy);
+      margin-top: 0.2rem;
+    }
+
+    .task-desc {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      margin-top: 0.8rem;
+    }
+
+    .feature-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+      margin-top: 1rem;
+    }
+
+    .feature-list li {
+      font-size: 0.9rem;
+      color: var(--text-dark);
+      display: flex;
+      align-items: center;
+      gap: 0.6rem;
+    }
+
+    .feature-list li::before {
+      content: '✓';
+      color: var(--accent-teal);
+      font-weight: 800;
+    }
+
+    .btn-launch {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5rem;
+      background-color: var(--primary-navy);
+      color: var(--white);
+      text-decoration: none;
+      font-weight: 700;
+      padding: 0.8rem 1.5rem;
+      border-radius: 8px;
+      transition: var(--transition);
+      box-shadow: 0 4px 12px rgba(30, 58, 95, 0.15);
+    }
+
+    .btn-launch:hover {
+      background-color: var(--accent-teal);
+      transform: translateY(-2px);
+      box-shadow: 0 4px 15px rgba(0, 180, 216, 0.3);
+    }
+
+    /* SUBMISSION FOOTER BOX */
+    .submit-helper {
+      background: linear-gradient(135deg, rgba(30, 58, 95, 0.03) 0%, rgba(0, 180, 216, 0.03) 100%);
+      border-radius: 16px;
+      padding: 2.5rem;
+      text-align: center;
+      border: 1px dashed rgba(30, 58, 95, 0.15);
+      margin-top: 2rem;
+    }
+
+    .submit-helper h3 {
+      font-size: 1.5rem;
+      color: var(--primary-navy);
+      margin-bottom: 0.5rem;
+    }
+
+    .submit-helper p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+      max-width: 600px;
+      margin: 0 auto 1.5rem auto;
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: var(--navy-dark);
+      color: rgba(255, 255, 255, 0.6);
+      text-align: center;
+      padding: 2rem;
+      font-size: 0.9rem;
+      border-top: 4px solid var(--accent-teal);
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 992px) {
+      .grid {
+        grid-template-columns: 1fr;
+      }
+    }
+
+    @media (max-width: 600px) {
+      header h1 {
+        font-size: 2rem;
+      }
+
+      .task-card {
+        padding: 1.5rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Hero Header -->
+  <header>
+    <div class="hero-container">
+      <div class="badge">Primeor Solutions</div>
+      <h1>Internship Task <span>Development Hub</span></h1>
+      <p>A centralized workspace hosting all completed assignments. Click any card to launch and review live features.</p>
+    </div>
+  </header>
+
+  <!-- Navigation Grid -->
+  <main>
+    
+    <!-- LEVEL 1 -->
+    <section class="level-section">
+      <h2 class="level-title">Level 1 Tasks</h2>
+      <div class="grid">
+        
+        <!-- Task 1 -->
+        <div class="task-card">
+          <div>
+            <div class="task-label">Task 1</div>
+            <h3 class="task-name">HTML & CSS Webpage</h3>
+            <p class="task-desc">A beautiful, clean, responsive corporate page built using semantic HTML5 elements and styled CSS code.</p>
+            <ul class="feature-list">
+              <li>Header navigation with hover slide animation</li>
+              <li>Dual column content structure with high-res illustration</li>
+              <li>Fully styled contact form validation layout</li>
+            </ul>
+          </div>
+          <a href="./Primeor_WebDev_Internship/Level1/Task1_HTML_CSS/index.html" target="_blank" class="btn-launch">Launch Task 1 &rarr;</a>
+        </div>
+
+        <!-- Task 2 -->
+        <div class="task-card">
+          <div>
+            <div class="task-label">Task 2</div>
+            <h3 class="task-name">JavaScript Interactions</h3>
+            <p class="task-desc">An interactive portal containing multi-functional widgets utilizing vanilla JavaScript engines.</p>
+            <ul class="feature-list">
+              <li>Random hexadecimal color background shifting</li>
+              <li>System time greetings dynamic display and auto-alerts</li>
+              <li>Mathematical addition calculator with input validations</li>
+            </ul>
+          </div>
+          <a href="./Primeor_WebDev_Internship/Level1/Task2_JavaScript/index.html" target="_blank" class="btn-launch">Launch Task 2 &rarr;</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- LEVEL 2 -->
+    <section class="level-section">
+      <h2 class="level-title">Level 2 Tasks</h2>
+      <div class="grid">
+        
+        <!-- Task 1 -->
+        <div class="task-card">
+          <div>
+            <div class="task-label">Task 1</div>
+            <h3 class="task-name">Frontend Frameworks</h3>
+            <p class="task-desc">A company services board built with the Tailwind CSS framework via CDN integrations.</p>
+            <ul class="feature-list">
+              <li>Responsive 3-column / 2-column / 1-column layouts</li>
+              <li>Corporate brand color definitions (Navy & Teal)</li>
+              <li>Four specialized card units with modern zoom transitions</li>
+            </ul>
+          </div>
+          <a href="./Primeor_WebDev_Internship/Level2/Task1_Frontend_Frameworks/index.html" target="_blank" class="btn-launch">Launch Task 1 &rarr;</a>
+        </div>
+
+        <!-- Task 2 -->
+        <div class="task-card">
+          <div>
+            <div class="task-label">Task 2</div>
+            <h3 class="task-name">Responsive Design</h3>
+            <p class="task-desc">A site optimized dynamically across devices using native CSS media queries.</p>
+            <ul class="feature-list">
+              <li>Strict mobile (&le;600px) and tablet (601-1024px) rules</li>
+              <li>JS-toggled sliding mobile navigation panel</li>
+              <li>Interactive CSS active-breakpoint indicator badge</li>
+            </ul>
+          </div>
+          <a href="./Primeor_WebDev_Internship/Level2/Task2_Responsive_Design/index.html" target="_blank" class="btn-launch">Launch Task 2 &rarr;</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- LEVEL 3 -->
+    <section class="level-section">
+      <h2 class="level-title">Level 3 Tasks</h2>
+      <div class="grid">
+        
+        <!-- Task 1 -->
+        <div class="task-card">
+          <div>
+            <div class="task-label">Task 1</div>
+            <h3 class="task-name">Image Gallery Portal</h3>
+            <p class="task-desc">An interactive media portfolio combining image transitions and overlay lightbox modalities.</p>
+            <ul class="feature-list">
+              <li>Auto-rotating slideshow header banner with fading keyframes</li>
+              <li>Overlay hover search card zoom thumbnail grids</li>
+              <li>Dismissible dark lightbox view supporting Escape key triggers</li>
+            </ul>
+          </div>
+          <a href="./Primeor_WebDev_Internship/Level3/Task1_Image_Gallery/index.html" target="_blank" class="btn-launch">Launch Task 1 &rarr;</a>
+        </div>
+
+        <!-- Task 2 -->
+        <div class="task-card">
+          <div>
+            <div class="task-label">Task 2</div>
+            <h3 class="task-name">Primeor Landing Page</h3>
+            <p class="task-desc">A conversion-driven homepage outlining the Web Developer Internship Program at Primeor Solutions.</p>
+            <ul class="feature-list">
+              <li>Headline banner section with call-to-action triggers</li>
+              <li>Highlight benefits and core qualifications pill grid</li>
+              <li>Fully interactive job application pop-up form module</li>
+            </ul>
+          </div>
+          <a href="./Primeor_WebDev_Internship/Level3/Task2_Landing_Page/index.html" target="_blank" class="btn-launch">Launch Task 2 &rarr;</a>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- SUBMISSION INFORMATION -->
+    <section class="submit-helper">
+      <h3>Ready for Submission?</h3>
+      <p>All tasks are bundled into a zip archive. Use the zip file located in the workspace folder directory to upload directly to your internship portal.</p>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer>
+    <p>&copy; 2026 Primeor Solutions. Constructed for internship verification.</p>
+  </footer>
+
+</body>
+</html>

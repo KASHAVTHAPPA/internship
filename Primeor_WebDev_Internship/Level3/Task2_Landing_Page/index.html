@@ -1,0 +1,846 @@
+<!--
+  Folder Path: Primeor_WebDev_Internship/Level3/Task2_Landing_Page/index.html
+  Task: Level 3 - Task 2 (Landing Page - Primeor Solutions)
+  Description: Premium, conversion-focused landing page for the Primeor Solutions Web Developer Internship.
+               Includes a hero section, program overview with duration, highlights grid with custom icons/animations,
+               qualifications checklist, primary and secondary CTAs, and a responsive footer with complete details.
+-->
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Web Developer Internship Program | Primeor Solutions</title>
+  
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Outfit:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+
+  <style>
+    /* DESIGN SYSTEM VARIABLES */
+    :root {
+      --primary-navy: #1e3a5f;
+      --navy-dark: #0f1d30;
+      --accent-teal: #00b4d8;
+      --accent-teal-dark: #0077b6;
+      --bg-light: #f8fafc;
+      --text-dark: #0f172a;
+      --text-muted: #475569;
+      --white: #ffffff;
+      --transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+      --shadow: 0 10px 30px -10px rgba(30, 58, 95, 0.15);
+      --gradient-primary: linear-gradient(135deg, var(--primary-navy) 0%, var(--navy-dark) 100%);
+    }
+
+    /* GLOBAL RESET & STYLES */
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      font-family: 'Outfit', sans-serif;
+      background-color: var(--bg-light);
+      color: var(--text-dark);
+      line-height: 1.6;
+      overflow-x: hidden;
+    }
+
+    /* NAVIGATION */
+    header {
+      background-color: rgba(30, 58, 95, 0.95);
+      backdrop-filter: blur(10px);
+      position: fixed;
+      width: 100%;
+      top: 0;
+      z-index: 1000;
+      border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+    }
+
+    .navbar {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding: 1.2rem 2rem;
+    }
+
+    .nav-logo {
+      color: var(--white);
+      font-size: 1.5rem;
+      font-weight: 800;
+      text-decoration: none;
+    }
+
+    .nav-logo span {
+      color: var(--accent-teal);
+    }
+
+    .nav-links {
+      display: flex;
+      list-style: none;
+      gap: 2rem;
+      align-items: center;
+    }
+
+    .nav-links a {
+      color: rgba(255, 255, 255, 0.8);
+      text-decoration: none;
+      font-weight: 600;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .nav-links a:hover {
+      color: var(--accent-teal);
+    }
+
+    /* HERO SECTION */
+    .hero {
+      background: var(--gradient-primary);
+      color: var(--white);
+      padding: 10rem 2rem 6rem 2rem;
+      position: relative;
+      overflow: hidden;
+      text-align: center;
+    }
+
+    /* Decorative background glowing orb */
+    .hero::before {
+      content: '';
+      position: absolute;
+      top: -10%;
+      left: 10%;
+      width: 500px;
+      height: 500px;
+      background: radial-gradient(circle, rgba(0, 180, 216, 0.15) 0%, transparent 60%);
+      border-radius: 50%;
+      pointer-events: none;
+    }
+
+    .hero-content {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 1.5rem;
+      position: relative;
+      z-index: 10;
+    }
+
+    .hero-badge {
+      background-color: rgba(0, 180, 216, 0.15);
+      color: var(--accent-teal);
+      border: 1px solid rgba(0, 180, 216, 0.3);
+      padding: 0.5rem 1.2rem;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+    }
+
+    .hero h1 {
+      font-size: 3.5rem;
+      font-weight: 800;
+      line-height: 1.2;
+      max-width: 800px;
+    }
+
+    .hero h1 span {
+      background: linear-gradient(135deg, var(--white) 30%, var(--accent-teal) 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .hero p {
+      font-size: 1.25rem;
+      color: rgba(255, 255, 255, 0.8);
+      max-width: 650px;
+      margin-bottom: 1.5rem;
+    }
+
+    /* CTA BUTTON SYSTEM */
+    .cta-container {
+      display: flex;
+      gap: 1.5rem;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      font-size: 1rem;
+      font-weight: 700;
+      padding: 1rem 2rem;
+      border-radius: 8px;
+      cursor: pointer;
+      transition: var(--transition);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5rem;
+    }
+
+    .btn-primary {
+      background-color: var(--accent-teal);
+      color: var(--primary-navy);
+      border: none;
+      box-shadow: 0 4px 15px rgba(0, 180, 216, 0.35);
+    }
+
+    .btn-primary:hover {
+      background-color: var(--white);
+      color: var(--primary-navy);
+      transform: translateY(-2px);
+      box-shadow: 0 6px 20px rgba(255, 255, 255, 0.2);
+    }
+
+    .btn-secondary {
+      background-color: transparent;
+      color: var(--white);
+      border: 2px solid rgba(255, 255, 255, 0.3);
+    }
+
+    .btn-secondary:hover {
+      border-color: var(--accent-teal);
+      background-color: rgba(0, 180, 216, 0.1);
+      transform: translateY(-2px);
+    }
+
+    /* SECTIONS LAYOUT */
+    .section-container {
+      max-width: 1200px;
+      margin: 6rem auto;
+      padding: 0 2rem;
+    }
+
+    .section-header {
+      text-align: center;
+      margin-bottom: 3.5rem;
+    }
+
+    .section-header h2 {
+      font-size: 2.5rem;
+      color: var(--primary-navy);
+      font-weight: 800;
+    }
+
+    .section-header h2 span {
+      color: var(--accent-teal);
+    }
+
+    .section-header p {
+      color: var(--text-muted);
+      font-size: 1.1rem;
+      margin-top: 0.5rem;
+    }
+
+    /* PROGRAM OVERVIEW SECTION */
+    .overview-card {
+      background-color: var(--white);
+      border-radius: 20px;
+      padding: 3rem;
+      box-shadow: var(--shadow);
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 3rem;
+      align-items: center;
+      border: 1px solid rgba(30, 58, 95, 0.05);
+    }
+
+    .overview-text h3 {
+      font-size: 1.8rem;
+      color: var(--primary-navy);
+      margin-bottom: 1rem;
+    }
+
+    .overview-text p {
+      color: var(--text-muted);
+      font-size: 1.05rem;
+      margin-bottom: 1.5rem;
+    }
+
+    .duration-badge-container {
+      background-color: rgba(30, 58, 95, 0.03);
+      padding: 2rem;
+      border-radius: 12px;
+      border-left: 5px solid var(--accent-teal);
+      text-align: center;
+    }
+
+    .duration-badge-container h4 {
+      font-size: 0.9rem;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      letter-spacing: 0.05em;
+      margin-bottom: 0.5rem;
+    }
+
+    .duration-value {
+      font-size: 2.2rem;
+      font-weight: 800;
+      color: var(--primary-navy);
+    }
+
+    /* PROGRAM HIGHLIGHTS */
+    .highlights-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+      gap: 2rem;
+    }
+
+    .highlight-card {
+      background-color: var(--white);
+      padding: 2.5rem 2rem;
+      border-radius: 16px;
+      box-shadow: var(--shadow);
+      border: 1px solid rgba(30, 58, 95, 0.05);
+      transition: var(--transition);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .highlight-card::before {
+      content: '';
+      position: absolute;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 4px;
+      background-color: var(--accent-teal);
+      transform: scaleX(0);
+      transform-origin: left;
+      transition: var(--transition);
+    }
+
+    .highlight-card:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 35px -5px rgba(30, 58, 95, 0.2);
+    }
+
+    .highlight-card:hover::before {
+      transform: scaleX(1);
+    }
+
+    .highlight-icon {
+      width: 50px;
+      height: 50px;
+      background-color: rgba(0, 180, 216, 0.1);
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.5rem;
+      color: var(--accent-teal-dark);
+      margin-bottom: 1.5rem;
+    }
+
+    .highlight-card h3 {
+      font-size: 1.3rem;
+      font-weight: 700;
+      color: var(--primary-navy);
+      margin-bottom: 0.8rem;
+    }
+
+    .highlight-card p {
+      color: var(--text-muted);
+      font-size: 0.95rem;
+    }
+
+    /* QUALIFICATIONS SECTION */
+    .qualifications-section {
+      background: linear-gradient(135deg, #f1f5f9 0%, #e2e8f0 100%);
+      border-radius: 20px;
+      padding: 4rem 3rem;
+    }
+
+    .qualifications-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      margin-top: 2rem;
+    }
+
+    .qualification-pill {
+      background-color: var(--white);
+      padding: 1.2rem;
+      border-radius: 12px;
+      display: flex;
+      align-items: center;
+      gap: 1rem;
+      box-shadow: 0 4px 10px rgba(0,0,0,0.02);
+      border: 1px solid rgba(255, 255, 255, 0.8);
+      transition: var(--transition);
+    }
+
+    .qualification-pill:hover {
+      transform: translateX(5px);
+      border-color: var(--accent-teal);
+    }
+
+    .qual-icon {
+      color: var(--accent-teal-dark);
+      font-weight: 800;
+      font-size: 1.2rem;
+    }
+
+    .qual-title {
+      font-weight: 600;
+      color: var(--primary-navy);
+    }
+
+    /* APPLICATION FORM MODAL */
+    .modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      width: 100%;
+      height: 100%;
+      background-color: rgba(15, 23, 42, 0.7);
+      backdrop-filter: blur(5px);
+      z-index: 2000;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      opacity: 0;
+      pointer-events: none;
+      transition: var(--transition);
+      padding: 1.5rem;
+    }
+
+    .modal.active {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal-content {
+      background-color: var(--white);
+      max-width: 500px;
+      width: 100%;
+      border-radius: 16px;
+      padding: 2.5rem;
+      box-shadow: 0 20px 40px rgba(0,0,0,0.25);
+      position: relative;
+      transform: translateY(-20px);
+      transition: var(--transition);
+    }
+
+    .modal.active .modal-content {
+      transform: translateY(0);
+    }
+
+    .modal-close {
+      position: absolute;
+      top: 1rem;
+      right: 1.3rem;
+      font-size: 2rem;
+      border: none;
+      background: none;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .modal-close:hover {
+      color: var(--accent-teal-dark);
+    }
+
+    .modal-title {
+      font-size: 1.8rem;
+      font-weight: 800;
+      color: var(--primary-navy);
+      margin-bottom: 0.5rem;
+    }
+
+    .form-group {
+      margin-bottom: 1.2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+    }
+
+    .form-group label {
+      font-weight: 600;
+      font-size: 0.9rem;
+      color: var(--primary-navy);
+    }
+
+    .form-control {
+      padding: 0.8rem;
+      border: 2px solid #e2e8f0;
+      border-radius: 8px;
+      font-family: inherit;
+      font-size: 0.95rem;
+      transition: var(--transition);
+    }
+
+    .form-control:focus {
+      outline: none;
+      border-color: var(--accent-teal);
+    }
+
+    /* FOOTER */
+    footer {
+      background-color: var(--navy-dark);
+      color: rgba(255, 255, 255, 0.7);
+      padding: 5rem 2rem 2rem 2rem;
+      border-top: 4px solid var(--accent-teal);
+    }
+
+    .footer-grid {
+      max-width: 1200px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: 1.5fr 1fr 1.5fr;
+      gap: 4rem;
+      margin-bottom: 4rem;
+    }
+
+    .footer-brand h4 {
+      font-size: 1.6rem;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 1rem;
+    }
+
+    .footer-brand h4 span {
+      color: var(--accent-teal);
+    }
+
+    .footer-brand p {
+      font-size: 0.95rem;
+      color: rgba(255, 255, 255, 0.6);
+      max-width: 320px;
+    }
+
+    .footer-links h5, .footer-contact h5 {
+      color: var(--white);
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 1.2rem;
+    }
+
+    .footer-links ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+
+    .footer-links a {
+      color: rgba(255, 255, 255, 0.6);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .footer-links a:hover {
+      color: var(--accent-teal);
+      padding-left: 5px;
+    }
+
+    .footer-contact-details {
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+    }
+
+    .contact-item {
+      display: flex;
+      align-items: center;
+      gap: 0.8rem;
+      font-size: 0.95rem;
+    }
+
+    .contact-item a {
+      color: rgba(255, 255, 255, 0.6);
+      text-decoration: none;
+      transition: var(--transition);
+    }
+
+    .contact-item a:hover {
+      color: var(--accent-teal);
+    }
+
+    .contact-icon {
+      color: var(--accent-teal);
+      font-weight: 700;
+    }
+
+    .footer-bottom {
+      text-align: center;
+      max-width: 1200px;
+      margin: 0 auto;
+      padding-top: 2rem;
+      border-top: 1px solid rgba(255, 255, 255, 0.1);
+      font-size: 0.85rem;
+      color: rgba(255, 255, 255, 0.5);
+    }
+
+    /* RESPONSIVE DESIGN */
+    @media (max-width: 992px) {
+      .footer-grid {
+        grid-template-columns: 1fr 1fr;
+        gap: 3rem;
+      }
+      
+      .overview-card {
+        grid-template-columns: 1fr;
+        gap: 2rem;
+      }
+    }
+
+    @media (max-width: 768px) {
+      .hero h1 {
+        font-size: 2.5rem;
+      }
+
+      .section-header h2 {
+        font-size: 2rem;
+      }
+
+      .nav-links {
+        display: none; /* simple hidden links for prototype responsive nav */
+      }
+
+      .footer-grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+
+      .overview-card {
+        padding: 2rem;
+      }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- Navigation Header -->
+  <header>
+    <div class="navbar">
+      <a href="#" class="nav-logo">Primeor<span>Solutions</span></a>
+      <ul class="nav-links">
+        <li><a href="#overview">Overview</a></li>
+        <li><a href="#highlights">Highlights</a></li>
+        <li><a href="#qualifications">Qualifications</a></li>
+      </ul>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="hero-content">
+      <div class="hero-badge">Internship Portal</div>
+      <h1>Web Developer <span>Internship Program</span> at Primeor Solutions</h1>
+      <p>Kickstart your technology career. Work on industry-grade projects, enhance your skillset, and build a high-fidelity development portfolio.</p>
+      
+      <div class="cta-container">
+        <button class="btn btn-primary" onclick="openApplyModal()">Apply Now &rarr;</button>
+        <a href="#overview" class="btn btn-secondary">Learn More</a>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 1: Overview and Duration -->
+  <section id="overview" class="section-container">
+    <div class="overview-card">
+      <div class="overview-text">
+        <h3>Program Overview</h3>
+        <p>Our Web Developer Internship is meticulously designed to bridge the gap between academic theory and standard production operations. As an intern, you will collaborate with seasoned developers to ship responsive layout modules, integrate standard API protocols, and construct gorgeous front-end platforms.</p>
+        <p>We focus on high-fidelity designs, accessible web components, and optimized user workflows.</p>
+      </div>
+      <div class="duration-badge-container">
+        <h4>Program Duration</h4>
+        <div class="duration-value">3 Months</div>
+        <p style="color: var(--text-muted); font-size: 0.9rem; margin-top: 0.5rem;">Flexible Remote Schedule</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Section 2: Program Highlights -->
+  <section id="highlights" class="section-container">
+    <div class="section-header">
+      <h2>Program <span>Highlights</span></h2>
+      <p>Key benefits that await you inside the Primeor developer cohort.</p>
+    </div>
+
+    <div class="highlights-grid">
+      
+      <!-- Highlight 1: Real-world experience -->
+      <div class="highlight-card">
+        <div class="highlight-icon">💻</div>
+        <h3>Real-world Experience</h3>
+        <p>Work directly on operational platform modules and solve actual production challenges.</p>
+      </div>
+
+      <!-- Highlight 2: Portfolio development -->
+      <div class="highlight-card">
+        <div class="highlight-icon">📁</div>
+        <h3>Portfolio Development</h3>
+        <p>Add 6 fully developed real-world frontend tasks directly to your personal portfolio website.</p>
+      </div>
+
+      <!-- Highlight 3: Practical frontend exposure -->
+      <div class="highlight-card">
+        <div class="highlight-icon">🎨</div>
+        <h3>Practical Frontend Exposure</h3>
+        <p>Master layout alignment, complex color palette themes, responsive grids, and design tokens.</p>
+      </div>
+
+      <!-- Highlight 4: Hands-on projects -->
+      <div class="highlight-card">
+        <div class="highlight-icon">⚙️</div>
+        <h3>Hands-on Projects</h3>
+        <p>Build slideshow selectors, animated widgets, CSS media query grids, and custom modules from scratch.</p>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- Section 3: Qualifications -->
+  <section id="qualifications" class="section-container">
+    <div class="qualifications-section">
+      <div class="section-header" style="margin-bottom: 2rem;">
+        <h2 style="font-size: 2.2rem;">Program <span>Qualifications</span></h2>
+        <p style="font-size: 1rem;">Candidate skills we seek for placement in this program.</p>
+      </div>
+
+      <div class="qualifications-grid">
+        
+        <!-- Skill 1 -->
+        <div class="qualification-pill">
+          <span class="qual-icon">&check;</span>
+          <span class="qual-title">HTML5 Semantics</span>
+        </div>
+
+        <!-- Skill 2 -->
+        <div class="qualification-pill">
+          <span class="qual-icon">&check;</span>
+          <span class="qual-title">CSS3 & Layouts</span>
+        </div>
+
+        <!-- Skill 3 -->
+        <div class="qualification-pill">
+          <span class="qual-icon">&check;</span>
+          <span class="qual-title">Vanilla JavaScript (ES6+)</span>
+        </div>
+
+        <!-- Skill 4 -->
+        <div class="qualification-pill">
+          <span class="qual-icon">&check;</span>
+          <span class="qual-title">Tailwind CSS / Bootstrap</span>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Application Overlay Form Modal -->
+  <div class="modal" id="applyModal">
+    <div class="modal-content">
+      <button class="modal-close" onclick="closeApplyModal()">&times;</button>
+      <h3 class="modal-title">Apply Today</h3>
+      <p style="color: var(--text-muted); margin-bottom: 1.5rem;">Join the next cohort at Primeor Solutions.</p>
+      
+      <form onsubmit="handleApplySubmit(event)">
+        <div class="form-group">
+          <label for="fullName">Full Name</label>
+          <input type="text" id="fullName" class="form-control" required placeholder="John Doe">
+        </div>
+        <div class="form-group">
+          <label for="emailAddr">Email Address</label>
+          <input type="email" id="emailAddr" class="form-control" required placeholder="john@example.com">
+        </div>
+        <div class="form-group">
+          <label for="portfolioLink">Portfolio/Github URL</label>
+          <input type="url" id="portfolioLink" class="form-control" placeholder="https://github.com/yourprofile">
+        </div>
+        <button type="submit" class="btn btn-primary" style="width: 100%; justify-content: center; margin-top: 1rem;">Submit Application</button>
+      </form>
+    </div>
+  </div>
+
+  <!-- Footer -->
+  <footer>
+    <div class="footer-grid">
+      
+      <div class="footer-brand">
+        <h4>Primeor<span>Solutions</span></h4>
+        <p>Nurturing engineering minds with practical workspace programs and robust enterprise frameworks.</p>
+      </div>
+
+      <div class="footer-links">
+        <h5>Quick Links</h5>
+        <ul>
+          <li><a href="#overview">Program Overview</a></li>
+          <li><a href="#highlights">Program Highlights</a></li>
+          <li><a href="#qualifications">Core Qualifications</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-contact">
+        <h5>Contact Details</h5>
+        <div class="footer-contact-details">
+          <div class="contact-item">
+            <span class="contact-icon">🌐</span>
+            <a href="https://www.primeorsolutions.in" target="_blank" rel="noopener">www.primeorsolutions.in</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">✉️</span>
+            <a href="mailto:info@primeorsolutions.in">info@primeorsolutions.in</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">🔗</span>
+            <a href="https://linkedin.com/company/primeor-solutions" target="_blank" rel="noopener">LinkedIn: @primeor-solutions</a>
+          </div>
+          <div class="contact-item">
+            <span class="contact-icon">📸</span>
+            <a href="https://instagram.com/primeorsolutions" target="_blank" rel="noopener">Instagram: @primeorsolutions</a>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <div class="footer-bottom">
+      &copy; 2026 Primeor Solutions. All rights reserved. Web Developer Internship Placement Landing.
+    </div>
+  </footer>
+
+  <!-- JavaScript logic for Apply Modal -->
+  <script>
+    const applyModal = document.getElementById('applyModal');
+
+    function openApplyModal() {
+      applyModal.classList.add('active');
+      document.body.style.overflow = 'hidden';
+    }
+
+    function closeApplyModal() {
+      applyModal.classList.remove('active');
+      document.body.style.overflow = '';
+    }
+
+    function handleApplySubmit(e) {
+      e.preventDefault();
+      alert('Congratulations! Your application has been successfully submitted to Primeor Solutions.');
+      closeApplyModal();
+      e.target.reset();
+    }
+
+    // Dismiss modal on clicking backdrop
+    applyModal.addEventListener('click', (e) => {
+      if (e.target === applyModal) {
+        closeApplyModal();
+      }
+    });
+  </script>
+</body>
+</html>
